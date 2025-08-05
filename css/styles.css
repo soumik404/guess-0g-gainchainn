@@ -1,0 +1,292 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-family: "Open Sans", sans-serif;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 150%;
+  background-color: #dff6f6;
+  background-image: url("../img/bg.png");
+  background-size: 800px;
+  background-repeat: repeat;
+  color: #305050;
+}
+
+.logo {
+  width: 70%;
+  max-width: 484px;
+}
+
+h1 {
+  width: 100%;
+  padding-top: 1em;
+  margin: 0;
+  font-family: "Unlock", sans-serif;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 44px;
+  text-align: center;
+}
+
+.hint {
+  font-size: 1rem;
+  color: #333;
+  margin-top: 0.5rem;
+}
+
+.container {
+  background: radial-gradient(50% 50% at 50% 50%,
+    rgba(167, 237, 237, 0.3) 0%,
+    rgba(156, 226, 226, 0) 100%);
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  width: 90%;
+}
+
+.hint-button {
+  margin-top: 10px;
+  padding: 8px 14px;
+  font-size: 16px;
+  background-color: #f8c630;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.hint-text {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 18px;
+  margin-top: 10px;
+  color: #444;
+}
+
+
+.hide {
+  display: none;
+}
+
+.highlight {
+  padding: 0.25em;
+  background: #ffe2d6;
+  font-size: 1em;
+}
+
+.underline {
+  border-bottom: 2px solid #fff;
+  padding-bottom: 3px;
+}
+
+.word-in-progress {
+  letter-spacing: 15px;
+  color: #28bdbd;
+  font-size: 30px;
+}
+
+.guessed-letters {
+  padding: 0;
+  list-style: none;
+}
+
+.guessed-letters li {
+  display: inline-block;
+  padding: 0 0.5em;
+}
+
+.message {
+  text-align: center;
+}
+
+.guess-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.guess-form label {
+  width: 100%;
+  font-weight: normal;
+  font-size: 14px;
+  text-align: center;
+}
+
+input {
+  width: 2.25em;
+  text-align: center;
+  font-size: 1.5em;
+  margin-top: 0.5em;
+  padding: 0.5em;
+  border: 3px solid #28bdbd;
+}
+
+input:active,
+input:focus {
+  outline: 0;
+  border: 4px solid #28bdbd;
+}
+
+.guess,
+.play-again {
+  padding: 1em 3em;
+  border-radius: 50px;
+  margin-top: 1em;
+  color: #fff;
+  background: #ff8d5c;
+  font-size: 1em;
+  align-self: center;
+  outline: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.guess:active,
+.play-again:active,
+.guess:focus,
+.play-again:focus,
+.guess:hover,
+.play-again:hover {
+  outline: 0;
+  transform: scale(0.98);
+  filter: brightness(0.9);
+  color: white;
+}
+
+/* animatied background */
+.win {
+  padding: 0 1em;
+  background: linear-gradient(-45deg, #ff9d64, #f5620c);
+  background-size: 400% 400%;
+  animation: gradient 2s ease infinite;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.popup {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+}
+/* 
+.leaderboard {
+  margin-top: 40px;
+  padding: 20px;
+  border: 2px solid #eee;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+
+#leaderboard-list {
+  list-style-type: none;
+  padding-left: 0;
+} */
+
+#open-leaderboard {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #fff;
+  border: 2px solid #000;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease;
+}
+
+#open-leaderboard:hover {
+  background-color: #f0f0f0;
+}
+
+#leaderboard-popup {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+#leaderboard-popup > div {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-height: 80vh;
+  overflow-y: auto;
+  min-width: 300px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.25);
+}
+#leaderboard-list {
+  list-style: none;
+  counter-reset: rank;
+  padding-left: 0;
+  max-width: 320px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+}
+
+#leaderboard-list li {
+  counter-increment: rank;
+  background: #f9f9f9;
+  margin-bottom: 8px;
+  padding: 10px 15px 10px 45px;
+  border-radius: 6px;
+  position: relative;
+  font-size: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#leaderboard-list li::before {
+  content: counter(rank) ".";
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: bold;
+  color: #444;
+}
+
+
+#leaderboard-list li.current-user {
+ 
+  background-color: #fff3cd;  /* light yellow */
+  font-weight: bold;
+  border: 2px solid #ffc107;  /* yellow border */
+  border-radius: 6px;
+ 
+}
