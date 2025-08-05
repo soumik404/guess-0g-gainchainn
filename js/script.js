@@ -1,7 +1,7 @@
 // Words and hints
 const wordsWithHints = 
  [
-  { word: "0g", hint: "The chain we all love! Starts with 0 and ends with g" },
+  { word: "Og", hint: "The chain we all love! Starts with 0 and ends with g" },
   { word: "labs", hint: "0G ___ — the builders behind the chain. Starts with l and ends with s" },
   { word: "ai", hint: "Smart tech 0G is built for. Starts with a and ends with i" },
   { word: "node", hint: "Run one to help the network! Starts with n and ends with e" },
