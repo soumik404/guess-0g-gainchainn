@@ -115,7 +115,7 @@ function checkWin() {
       updateScore(score);
       playAgainBtn.classList.remove("hide");
       guessForm.classList.add("hide");
-    }, 2000); // 2000ms = 2 seconds
+    }, 1000); // 2000ms = 2 seconds
   }
 }
 
