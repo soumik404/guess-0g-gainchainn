@@ -123,7 +123,7 @@ function checkWin() {
 
 // Submit score to backend
 function updateScore(score) {
-  fetch("http://localhost:3000/update", {
+  fetch("https://guess-0g-gainchainn.onrender.com/update", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ username: twitterHandle, score })
@@ -147,7 +147,7 @@ closeBtn.addEventListener("click", () => {
 
 // Load leaderboard
 function loadLeaderboard() {
-  fetch("http://localhost:3000/leaderboard")
+  fetch("https://guess-0g-gainchainn.onrender.com/leaderboard")
     .then(res => res.json())
     .then(data => {
       leaderboardList.innerHTML = "";
